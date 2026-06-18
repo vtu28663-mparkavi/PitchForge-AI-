@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { supabase } from "../../lib/supabase";
 
 export default function CreateDeck() {
   const [startupName, setStartupName] = useState("");
@@ -12,7 +13,38 @@ export default function CreateDeck() {
   const [competitors, setCompetitors] = useState("");
   const [fundingRequirement, setFundingRequirement] = useState("");
 
-  const testData = () => {
+  const testData = async () => {
+
+    const { data, error } = await supabase
+  .from("projects")
+  .insert([
+    {
+      startup_name: startupName,
+      industry: industry,
+      problem: problem,
+      solution: solution,
+      target_market: targetMarket,
+      revenue_model: revenueModel,
+      competitors: competitors,
+      funding_requirement: fundingRequirement,
+    },
+  ])
+  .select();
+
+console.log("INSERT DATA:", data);
+console.log("SUPABASE ERROR FULL:", error);
+
+    if (error) {
+  console.log("Error code:", error.code);
+  console.log("Error message:", error.message);
+  console.log("Error details:", error.details);
+  console.log("Error hint:", error.hint);
+
+  alert("Error: " + error.message);
+  return;
+}
+
+    // Store data for generated deck page
     localStorage.setItem("startupName", startupName);
     localStorage.setItem("industry", industry);
     localStorage.setItem("problem", problem);
@@ -36,8 +68,9 @@ export default function CreateDeck() {
         <p className="text-gray-600 mb-8">
           Enter your startup details and generate an AI-powered pitch deck.
         </p>
-
-        <label className="block font-bold mb-2">Startup Name</label>
+        <label className="block font-bold mb-2">
+          Startup Name
+        </label>
         <input
           type="text"
           value={startupName}
@@ -45,7 +78,9 @@ export default function CreateDeck() {
           className="w-full border rounded-lg p-3 mb-5"
         />
 
-        <label className="block font-bold mb-2">Industry</label>
+        <label className="block font-bold mb-2">
+          Industry
+        </label>
         <input
           type="text"
           value={industry}
@@ -53,21 +88,27 @@ export default function CreateDeck() {
           className="w-full border rounded-lg p-3 mb-5"
         />
 
-        <label className="block font-bold mb-2">Problem Statement</label>
+        <label className="block font-bold mb-2">
+          Problem Statement
+        </label>
         <textarea
           value={problem}
           onChange={(e) => setProblem(e.target.value)}
           className="w-full border rounded-lg p-3 mb-5 h-24"
         />
 
-        <label className="block font-bold mb-2">Solution</label>
+        <label className="block font-bold mb-2">
+          Solution
+        </label>
         <textarea
           value={solution}
           onChange={(e) => setSolution(e.target.value)}
           className="w-full border rounded-lg p-3 mb-5 h-24"
         />
 
-        <label className="block font-bold mb-2">Target Market</label>
+        <label className="block font-bold mb-2">
+          Target Market
+        </label>
         <input
           type="text"
           value={targetMarket}
@@ -75,7 +116,9 @@ export default function CreateDeck() {
           className="w-full border rounded-lg p-3 mb-5"
         />
 
-        <label className="block font-bold mb-2">Revenue Model</label>
+        <label className="block font-bold mb-2">
+          Revenue Model
+        </label>
         <input
           type="text"
           value={revenueModel}
@@ -83,7 +126,9 @@ export default function CreateDeck() {
           className="w-full border rounded-lg p-3 mb-5"
         />
 
-        <label className="block font-bold mb-2">Competitors</label>
+        <label className="block font-bold mb-2">
+          Competitors
+        </label>
         <input
           type="text"
           value={competitors}
@@ -91,7 +136,9 @@ export default function CreateDeck() {
           className="w-full border rounded-lg p-3 mb-5"
         />
 
-        <label className="block font-bold mb-2">Funding Requirement</label>
+        <label className="block font-bold mb-2">
+          Funding Requirement
+        </label>
         <input
           type="text"
           value={fundingRequirement}

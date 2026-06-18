@@ -1,52 +1,143 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-gray-100 flex items-center justify-center">
-      <div className="bg-white w-[700px] p-10 rounded-xl shadow-lg border text-center">
+const router = useRouter();
 
-        <h1 className="text-5xl font-bold text-purple-700 mb-4">
-          PitchForge AI
-        </h1>
+const handleGetStarted = () => {
+const loggedIn = localStorage.getItem("isLoggedIn");
 
-        <p className="text-xl text-gray-600 mb-6">
-          AI-Powered Pitch Deck Generator
-        </p>
+if (loggedIn === "true") {
+  router.push("/dashboard");
+} else {
+  router.push("/register");
+}
 
-        <p className="text-gray-500 mb-8">
-          Turn your startup ideas into professional investor-ready
-          presentations within minutes.
-        </p>
+};
 
-        <div className="flex justify-center gap-4">
-          <a
-            href="/register"
-            className="bg-purple-700 text-white px-6 py-3 rounded-lg"
-          >
-            Get Started
-          </a>
+const handleLogin = () => {
+const loggedIn = localStorage.getItem("isLoggedIn");
 
-          <a
-            href="/login"
-            className="border border-purple-700 text-purple-700 px-6 py-3 rounded-lg"
-          >
-            Login
-          </a>
-        </div>
+if (loggedIn === "true") {
+  router.push("/dashboard");
+} else {
+  router.push("/login");
+}
 
-        <div className="grid grid-cols-3 gap-4 mt-10">
-          <div className="border p-4 rounded-lg">
-            AI Generated Slides
-          </div>
+};
 
-          <div className="border p-4 rounded-lg">
-            Download PPT
-          </div>
+return (
+<main className="min-h-screen bg-gradient-to-br from-purple-100 via-white to-blue-100">
 
-          <div className="border p-4 rounded-lg">
-            Business Insights
-          </div>
-        </div>
+  {/* Hero Section */}
+  <section className="max-w-6xl mx-auto px-8 py-16 flex flex-col md:flex-row items-center gap-12">
+
+    {/* Left Side */}
+    <div className="flex-1">
+
+      <h1 className="text-6xl font-bold text-purple-700 mb-4">
+        PitchForge AI
+      </h1>
+
+      <h2 className="text-2xl text-gray-700 mb-6">
+        AI-Powered Startup Pitch Deck Generator
+      </h2>
+
+      <p className="text-gray-600 text-lg mb-8">
+        Transform your startup ideas into professional investor-ready
+        pitch decks, business insights, and presentations within minutes.
+      </p>
+
+      <div className="flex gap-4">
+
+        <button
+          onClick={handleGetStarted}
+          className="bg-purple-700 hover:bg-purple-800 text-white px-8 py-3 rounded-lg font-semibold shadow-lg"
+        >
+          Get Started
+        </button>
+
+        <button
+          onClick={handleLogin}
+          className="border-2 border-purple-700 text-purple-700 hover:bg-purple-100 px-8 py-3 rounded-lg font-semibold"
+        >
+          Login
+        </button>
 
       </div>
-    </main>
-  );
+
+    </div>
+
+    {/* Right Side Image */}
+    <div className="flex-1">
+      <img
+        src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200"
+        alt="AI Startup Team"
+        className="rounded-2xl shadow-2xl w-full"
+      />
+    </div>
+
+  </section>
+
+  {/* Features Section */}
+  <section className="max-w-6xl mx-auto px-8 pb-16">
+
+    <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">
+      Why Choose PitchForge AI?
+    </h2>
+
+    <div className="grid md:grid-cols-3 gap-8">
+
+      <div className="bg-white p-8 rounded-xl shadow-lg border hover:scale-105 transition">
+        <div className="text-5xl mb-4">🚀</div>
+
+        <h3 className="text-xl font-bold mb-3">
+          AI Pitch Deck Creation
+        </h3>
+
+        <p className="text-gray-600">
+          Generate startup pitch decks instantly from a simple business
+          idea using AI-powered content generation.
+        </p>
+      </div>
+
+      <div className="bg-white p-8 rounded-xl shadow-lg border hover:scale-105 transition">
+        <div className="text-5xl mb-4">📊</div>
+
+        <h3 className="text-xl font-bold mb-3">
+          Business Insights
+        </h3>
+
+        <p className="text-gray-600">
+          Get market analysis, revenue forecasts, target audience insights,
+          and investor-focused recommendations.
+        </p>
+      </div>
+
+      <div className="bg-white p-8 rounded-xl shadow-lg border hover:scale-105 transition">
+        <div className="text-5xl mb-4">📥</div>
+
+        <h3 className="text-xl font-bold mb-3">
+          Export Ready PPT
+        </h3>
+
+        <p className="text-gray-600">
+          Download professionally formatted PowerPoint presentations ready
+          for investors, competitions, and startup events.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  {/* Footer */}
+  <footer className="text-center py-6 text-gray-500">
+    © 2026 PitchForge AI • Empowering Startup Founders
+  </footer>
+
+</main>
+
+);
 }

@@ -107,7 +107,7 @@ export async function POST(req: Request) {
     });
 
 
-    return new NextResponse(buffer as Buffer, {
+    return new NextResponse(buffer as ArrayBuffer, {
       headers: {
         "Content-Type":
           "application/vnd.openxmlformats-officedocument.presentationml.presentation",

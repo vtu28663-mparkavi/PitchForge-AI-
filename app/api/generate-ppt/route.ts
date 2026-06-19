@@ -50,7 +50,7 @@ export async function POST(req: Request) {
 
     let currentSection = "";
 
-    words.forEach((word) => {
+    words.forEach((word: string) => {
 
       if ((currentSection + word).length > 1000) {
 

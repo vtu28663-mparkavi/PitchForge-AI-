@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 export default function GeneratedDeck() {
+
   const [startupName, setStartupName] = useState("");
   const [industry, setIndustry] = useState("");
   const [problem, setProblem] = useState("");
@@ -12,7 +13,9 @@ export default function GeneratedDeck() {
   const [competitors, setCompetitors] = useState("");
   const [fundingRequirement, setFundingRequirement] = useState("");
 
+
   useEffect(() => {
+
     setStartupName(localStorage.getItem("startupName") || "");
     setIndustry(localStorage.getItem("industry") || "");
     setProblem(localStorage.getItem("problem") || "");
@@ -20,93 +23,132 @@ export default function GeneratedDeck() {
     setTargetMarket(localStorage.getItem("targetMarket") || "");
     setRevenueModel(localStorage.getItem("revenueModel") || "");
     setCompetitors(localStorage.getItem("competitors") || "");
-    setFundingRequirement(localStorage.getItem("fundingRequirement") || "");
+    setFundingRequirement(
+      localStorage.getItem("fundingRequirement") || ""
+    );
+
   }, []);
 
+
   return (
-    <main className="min-h-screen bg-gradient-to-br from-purple-100 to-purple-300 flex items-center justify-center p-6">
-      <div className="bg-white w-full max-w-3xl rounded-3xl shadow-xl p-8">
 
-        <div className="text-center mb-8">
-          <div className="text-6xl mb-3">✅</div>
+    <main className="min-h-screen bg-gradient-to-br from-purple-100 via-white to-purple-200 p-8 flex justify-center">
 
-          <h1 className="text-4xl font-bold text-purple-700">
-            {startupName || "Pitch Deck Generated"}
+      <div className="bg-white w-full max-w-5xl rounded-3xl shadow-2xl p-10 border border-purple-200">
+
+
+        {/* Header */}
+        <div className="text-center mb-10">
+
+          <div className="text-7xl mb-3">
+            🚀
+          </div>
+
+          <h1 className="text-5xl font-bold text-purple-700 mb-3">
+            {startupName || "AI Pitch Deck Ready"}
           </h1>
 
-          <p className="text-gray-600 mt-2">
-            Your startup pitch deck is ready
+          <p className="text-gray-600 text-lg">
+            Your investor-ready startup pitch deck has been generated successfully.
           </p>
-        </div>
-
-        <div className="space-y-4">
-
-          <div className="border rounded-xl p-4">
-            <h2 className="font-bold text-lg text-purple-700">Industry</h2>
-            <p>{industry}</p>
-          </div>
-
-          <div className="border rounded-xl p-4">
-            <h2 className="font-bold text-lg text-purple-700">Problem</h2>
-            <p>{problem}</p>
-          </div>
-
-          <div className="border rounded-xl p-4">
-            <h2 className="font-bold text-lg text-purple-700">Solution</h2>
-            <p>{solution}</p>
-          </div>
-
-          <div className="border rounded-xl p-4">
-            <h2 className="font-bold text-lg text-purple-700">Target Market</h2>
-            <p>{targetMarket}</p>
-          </div>
-
-          <div className="border rounded-xl p-4">
-            <h2 className="font-bold text-lg text-purple-700">Revenue Model</h2>
-            <p>{revenueModel}</p>
-          </div>
-
-          <div className="border rounded-xl p-4">
-            <h2 className="font-bold text-lg text-purple-700">Competitors</h2>
-            <p>{competitors}</p>
-          </div>
-
-          <div className="border rounded-xl p-4">
-            <h2 className="font-bold text-lg text-purple-700">Funding Requirement</h2>
-            <p>{fundingRequirement}</p>
-          </div>
-
-          <div className="border rounded-xl p-4">
-            <h2 className="font-bold text-lg text-purple-700">Market Opportunity</h2>
-            <p>AI-generated content coming soon.</p>
-          </div>
-
-          <div className="border rounded-xl p-4">
-            <h2 className="font-bold text-lg text-purple-700">Business Model</h2>
-            <p>AI-generated content coming soon.</p>
-          </div>
-
-          <div className="border rounded-xl p-4">
-            <h2 className="font-bold text-lg text-purple-700">Financial Summary</h2>
-            <p>AI-generated content coming soon.</p>
-          </div>
 
         </div>
 
-        <div className="flex gap-4 mt-8 justify-center">
+
+        {/* Details */}
+        <div className="space-y-5">
+
+
+          <div className="bg-purple-50 p-5 rounded-2xl shadow border border-purple-200">
+            <h2 className="font-bold text-xl text-purple-700">
+              🏭 Industry
+            </h2>
+            <p className="mt-2 text-gray-700">
+              {industry}
+            </p>
+          </div>
+
+
+          <div className="bg-purple-50 p-5 rounded-2xl shadow border border-purple-200">
+            <h2 className="font-bold text-xl text-purple-700">
+              ❗ Problem Statement
+            </h2>
+            <p className="mt-2 text-gray-700">
+              {problem}
+            </p>
+          </div>
+
+
+          <div className="bg-purple-50 p-5 rounded-2xl shadow border border-purple-200">
+            <h2 className="font-bold text-xl text-purple-700">
+              💡 Solution
+            </h2>
+            <p className="mt-2 text-gray-700">
+              {solution}
+            </p>
+          </div>
+
+
+          <div className="bg-purple-50 p-5 rounded-2xl shadow border border-purple-200">
+            <h2 className="font-bold text-xl text-purple-700">
+              🎯 Target Market
+            </h2>
+            <p className="mt-2 text-gray-700">
+              {targetMarket}
+            </p>
+          </div>
+
+
+          <div className="bg-purple-50 p-5 rounded-2xl shadow border border-purple-200">
+            <h2 className="font-bold text-xl text-purple-700">
+              💰 Revenue Model
+            </h2>
+            <p className="mt-2 text-gray-700">
+              {revenueModel}
+            </p>
+          </div>
+
+
+          <div className="bg-purple-50 p-5 rounded-2xl shadow border border-purple-200">
+            <h2 className="font-bold text-xl text-purple-700">
+              ⚔️ Competitors
+            </h2>
+            <p className="mt-2 text-gray-700">
+              {competitors}
+            </p>
+          </div>
+
+
+          <div className="bg-purple-50 p-5 rounded-2xl shadow border border-purple-200">
+            <h2 className="font-bold text-xl text-purple-700">
+              📈 Funding Requirement
+            </h2>
+            <p className="mt-2 text-gray-700">
+              {fundingRequirement}
+            </p>
+          </div>
+
+
+        </div>
+
+
+        {/* Generate Memo Button */}
+        <div className="mt-10 flex justify-center">
 
           <a
-  href="/memo"
-  className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-semibold"
->
-  Generate Memo
-</a>
-
-          
+            href="/memo"
+            className="bg-gradient-to-r from-purple-700 to-purple-500 text-white px-10 py-4 rounded-2xl text-lg font-bold shadow-lg hover:scale-105 transition duration-300"
+          >
+            📄 Generate Investor Memo
+          </a>
 
         </div>
 
+
       </div>
+
     </main>
+
   );
+
 }

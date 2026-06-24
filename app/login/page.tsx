@@ -25,8 +25,9 @@ export default function Login() {
 
       setMessage("Login successful!");
 
-      // Supabase automatically handles session
-      window.location.href = "/dashboard";
+localStorage.setItem("isLoggedIn", "true");
+
+window.location.href = "/dashboard";
 
     }
 
@@ -64,7 +65,7 @@ export default function Login() {
             placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border rounded-lg p-3"
+           className="w-full border rounded-lg p-3 text-black placeholder-gray-500 bg-white"
           />
 
         </div>
@@ -81,7 +82,7 @@ export default function Login() {
             placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full border rounded-lg p-3"
+           className="w-full border rounded-lg p-3 text-black placeholder-gray-500 bg-white"
           />
 
         </div>

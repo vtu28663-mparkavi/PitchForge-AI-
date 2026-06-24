@@ -70,6 +70,7 @@ const checkUser = async () => {
 const handleLogout = async () => {
 
   await supabase.auth.signOut();
+  localStorage.removeItem("isLoggedIn");
 
   window.location.href = "/login";
 

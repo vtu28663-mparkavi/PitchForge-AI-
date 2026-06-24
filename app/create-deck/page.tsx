@@ -19,20 +19,23 @@ export default function CreateDeck() {
   const testData = async () => {
 
 
-    const { data, error } = await supabase
-      .from("projects")
-      .insert([
-        {
-          startup_name: startupName,
-          industry: industry,
-          problem: problem,
-          solution: solution,
-          target_market: targetMarket,
-          revenue_model: revenueModel,
-          competitors: competitors,
-          funding_requirement: fundingRequirement,
-        },
-      ])
+    const { data: { user } } = await supabase.auth.getUser();
+
+const { data, error } = await supabase
+  .from("projects")
+  .insert([
+    {
+      user_id: user?.id,
+      startup_name: startupName,
+      industry: industry,
+      problem: problem,
+      solution: solution,
+      target_market: targetMarket,
+      revenue_model: revenueModel,
+      competitors: competitors,
+      funding_requirement: fundingRequirement,
+    },
+  ])
       .select();
 
 

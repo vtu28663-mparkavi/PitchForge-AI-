@@ -1,16 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase";
+import Link from "next/link";
 
 export default function Home() {
-  const router = useRouter();
-
-  const goTo = async (destination: "/register" | "/login") => {
-    const { data: { session } } = await supabase.auth.getSession();
-    router.push(session ? "/dashboard" : destination);
-  };
-
   return (
     <main className="min-h-screen bg-gradient-to-br from-purple-100 via-white to-blue-100">
       <section className="max-w-6xl mx-auto px-8 py-16 flex flex-col md:flex-row items-center gap-12">
@@ -22,12 +14,12 @@ export default function Home() {
             pitch decks, business insights, and presentations within minutes.
           </p>
           <div className="flex gap-4">
-            <button onClick={() => goTo("/register")} className="bg-purple-700 hover:bg-purple-800 text-white px-8 py-3 rounded-lg font-semibold shadow-lg">
+            <Link href="/register" className="bg-purple-700 hover:bg-purple-800 text-white px-8 py-3 rounded-lg font-semibold shadow-lg">
               Get Started
-            </button>
-            <button onClick={() => goTo("/login")} className="border-2 border-purple-700 text-purple-700 hover:bg-purple-100 px-8 py-3 rounded-lg font-semibold">
+            </Link>
+            <Link href="/login" className="border-2 border-purple-700 text-purple-700 hover:bg-purple-100 px-8 py-3 rounded-lg font-semibold">
               Login
-            </button>
+            </Link>
           </div>
         </div>
         <div className="flex-1">

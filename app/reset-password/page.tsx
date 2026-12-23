@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 export default function ResetPassword() {
@@ -9,6 +9,16 @@ export default function ResetPassword() {
   const [message, setMessage] = useState("");
   const [recoveryMode, setRecoveryMode] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") setRecoveryMode(true);
+    });
+    if (typeof window !== "undefined" && window.location.hash.includes("type=recovery")) {
+      setRecoveryMode(true);
+    }
+    return () => subscription.unsubscribe();
+  }, []);
 
   const sendResetLink = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
